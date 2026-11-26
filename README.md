@@ -1,8 +1,12 @@
-# React + Vite
+# Simulador de Investimentos em React
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Utilitário de cálculo
 
-Currently, two official plugins are available:
+A função `calculateInvestmentResults()` está isolada em `src/util/investment.js`. Para cada ano:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- juros do ano = saldo no início do ano × (taxa anual / 100);
+- saldo ao fim do ano = saldo anterior + juros do ano + aporte anual.
+
+O aporte é adicionado ao fim de cada ano. A função devolve um array com `year`, `interest`, `valueEndOfYear` e `annualInvestment`. O formatador `formatter` usa `Intl.NumberFormat('en-US')` e mantém os valores em USD, sem casas decimais.
+
+A lógica é pura: não faz fetch, não manipula a interface e não usa estado do React.
